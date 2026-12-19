@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "description": "Public viral reference catalog for nf-codonyat. These references support infectious-disease NGS research and clinical assay development, including genotype and resistance surveillance. They are not part of AWS iGenomes and are maintained here because AWS iGenomes has no HIV, HCV, SARS-CoV-2, influenza, RSV, or HBV entries.",
-  "repository": "https://github.com/sjoclaudi/nf-codonyat",
+  "repository": "https://github.com/TreeTopUnder/nf-codonyat",
   "entries": {
     "HIV1": {
       "preset": "hiv1",

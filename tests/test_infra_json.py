@@ -28,7 +28,7 @@ LIMITS_RE = re.compile(
 )
 REGION_RE = re.compile(r"^\s*region\s*=\s*'([^']+)'", re.M)
 VERSION_RE = re.compile(r"^\s*version\s*=\s*'([^']+)'", re.M)
-CONTAINER_RE = re.compile(r"container\s+'ghcr\.io/sjoclaudi/nf-codonyat:([^']+)'")
+CONTAINER_RE = re.compile(r"container\s+'ghcr\.io/treetopunder/nf-codonyat:([^']+)'")
 CODONYAT_RE = re.compile(r'codonyat==([0-9.]+)')
 KRAKEN_NAME_RE = re.compile(r"infra\.kraken2_db_name\s*=\s*(\S+)")
 FORBIDDEN = re.compile(

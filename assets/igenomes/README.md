@@ -9,7 +9,7 @@ SHA-256 checksums.
 Use an entry with `--genome`, for example:
 
 ```bash
-nextflow run sjoclaudi/nf-codonyat \
+nextflow run TreeTopUnder/nf-codonyat \
   --genome SARS_COV_2 --input samplesheet.csv --outdir results
 ```
 

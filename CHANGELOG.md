@@ -4,6 +4,7 @@
 
 ### Changed
 - Updated to codonyat **1.3.2** (streaming read view and CIGAR blocks: flat memory and faster on large SAMs). TSV, XML and stats output is unchanged from 1.3.1; AAVF differs only in the `##source` version stamp. The task image and conda environment are pinned to the new release.
+- Pipeline identity and task image moved to TreeTopUnder (`TreeTopUnder/nf-codonyat`, `ghcr.io/treetopunder/nf-codonyat:0.9.0`).
 
 ## [0.8.1] - 2026-10-24
 

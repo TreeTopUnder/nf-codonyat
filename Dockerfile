@@ -4,7 +4,7 @@
 # Keep versions in sync with modules/local/codonyat/run/environment.yml.
 FROM python:3.12-slim
 
-LABEL org.opencontainers.image.source="https://github.com/sjoclaudi/nf-codonyat"
+LABEL org.opencontainers.image.source="https://github.com/TreeTopUnder/nf-codonyat"
 LABEL org.opencontainers.image.description="codonyat 1.3.2 runtime for the nf-codonyat Nextflow pipeline (research use only)"
 LABEL org.opencontainers.image.licenses="MIT"
 
@@ -14,7 +14,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 # CI publishes this image on pushes to main / version tags (never from a PR).
-# Local docker tests: docker build -t ghcr.io/sjoclaudi/nf-codonyat:0.9.0 .
+# Local docker tests: docker build -t ghcr.io/treetopunder/nf-codonyat:0.9.0 .
 RUN pip install --no-cache-dir "biopython==1.85" "codonyat==1.3.2"
 
 CMD ["codonyat-runner", "--help"]

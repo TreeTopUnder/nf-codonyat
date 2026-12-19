@@ -109,7 +109,7 @@ def main(argv: list[str] | None = None) -> None:
             sums.update(checksums(label, path))
     json.dump(
         {
-            "pipeline": "sjoclaudi/nf-codonyat",
+            "pipeline": "TreeTopUnder/nf-codonyat",
             "version": args.pipeline_version,
             "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "research_use_only": True,
