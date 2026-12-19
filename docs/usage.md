@@ -1,4 +1,4 @@
-# nf-codonyat — Usage
+# nf-codonyat, Usage
 
 > Research use only: characterises viral genetic diversity (codon and amino-acid variant frequencies).
 > Descriptive QC, contamination, subtype-estimate, consensus and frequency outputs.
@@ -7,13 +7,13 @@
 
 ```bash
 # HIV-1 (default preset)
-nextflow run sjoclaudi/nf-codonyat \
+nextflow run TreeTopUnder/nf-codonyat -r v0.9.0 \
     --input samples.csv \
     --kraken2_db /path/to/k2_standard_08 \
     --outdir results
 
 # Custom virus with primer BED
-nextflow run sjoclaudi/nf-codonyat \
+nextflow run TreeTopUnder/nf-codonyat -r v0.9.0 \
     --preset custom \
     --input samples.csv \
     --reference ref.fasta \
@@ -24,7 +24,7 @@ nextflow run sjoclaudi/nf-codonyat \
     --outdir results
 
 # Validate inputs only (no Kraken2, no alignment; non-zero exit when invalid)
-nextflow run sjoclaudi/nf-codonyat \
+nextflow run TreeTopUnder/nf-codonyat -r v0.9.0 \
     --preset custom \
     --reference ref.fasta \
     --primer_bed primers.bed \
@@ -109,7 +109,7 @@ branch is not needed (with `--protein RT` the codon table is identical to v0.2.0
 |------|---------|-------------|
 | `--target_taxid` | preset | Kraken2 target clade taxid (11676 for hiv1) |
 | `--target_label` | preset | Display label for target (HIV1 for hiv1) |
-| `--kraken2_db` | — | Kraken2 database folder (`hash.k2d`, `opts.k2d`, `taxo.k2d`), e.g. Standard-8 |
+| `--kraken2_db` | none | Kraken2 database folder (`hash.k2d`, `opts.k2d`, `taxo.k2d`), e.g. Standard-8 |
 | `--skip_contamination` | `false` | Skip the report |
 | `--kraken2_confidence` | `0.0` | Kraken2 `--confidence` |
 | `--kraken2_memory_mapping` | `false` | Kraken2 `--memory-mapping` (database read from disk instead of RAM) |
@@ -207,17 +207,17 @@ pipeline parameter.
 
 Use `-profile` to select an execution environment:
 
-- `docker` — Docker: `ghcr.io/sjoclaudi/nf-codonyat:0.9.0` for codonyat and the helper scripts, BioContainers images for the nf-core modules (recommended)
-- `singularity` — Singularity/Apptainer, same images
-- `conda` — Conda environments (`modules/local/codonyat/run/environment.yml` and each nf-core module's own)
-- `mamba` — same environment, created with mamba
-- `test` — bundled HIV-1 test dataset: two synthetic SAM samples, one real FASTQ pair and a tiny Kraken2 database (combine with one of the above, e.g. `-profile test,docker`)
-- `test_sarscov2` — synthetic MN908947.3 amplicon pairs in custom mode (`--reference`, `--primer_bed`, `--annotation`, `--skip_contamination`)
-- `test_flua` — synthetic influenza A HA+NA pairs in custom mode (`--reference`, `--primer_bed`, `--annotation`, `--skip_contamination`)
-- `test_hbv` — synthetic X02763 pairs with `--preset hbv` (bundled primers, `--skip_contamination`)
-- `test_hcv` — synthetic H77 POLY pairs with `--preset hcv` (no primer BED, `--skip_contamination`)
-- `standard` — local execution; `codonyat-runner` must already be on your `PATH`
-- `awsbatch` — AWS Batch (Spot queue `--awsbatch_queue`, default `codonyat-queue`, region `eu-central-1`). Head node needs no Docker. See the README AWS Batch section. Research use only.
+- `docker`, Docker: `ghcr.io/sjoclaudi/nf-codonyat:0.9.0` for codonyat and the helper scripts, BioContainers images for the nf-core modules (recommended)
+- `singularity`, Singularity/Apptainer, same images
+- `conda`, Conda environments (`modules/local/codonyat/run/environment.yml` and each nf-core module's own)
+- `mamba`, same environment, created with mamba
+- `test`, bundled HIV-1 test dataset: two synthetic SAM samples, one real FASTQ pair and a tiny Kraken2 database (combine with one of the above, e.g. `-profile test,docker`)
+- `test_sarscov2`, synthetic MN908947.3 amplicon pairs in custom mode (`--reference`, `--primer_bed`, `--annotation`, `--skip_contamination`)
+- `test_flua`, synthetic influenza A HA+NA pairs in custom mode (`--reference`, `--primer_bed`, `--annotation`, `--skip_contamination`)
+- `test_hbv`, synthetic X02763 pairs with `--preset hbv` (bundled primers, `--skip_contamination`)
+- `test_hcv`, synthetic H77 POLY pairs with `--preset hcv` (no primer BED, `--skip_contamination`)
+- `standard`, local execution; `codonyat-runner` must already be on your `PATH`
+- `awsbatch`, AWS Batch (Spot queue `--awsbatch_queue`, default `codonyat-queue`, region `eu-central-1`). Head node needs no Docker. See the README AWS Batch section. Research use only.
 
 ## `--validate_only`
 
@@ -275,7 +275,7 @@ All samples then go through the samtools filter above, codonyat, the amino-acid 
 
 ### With Docker
 ```bash
-nextflow run sjoclaudi/nf-codonyat \
+nextflow run TreeTopUnder/nf-codonyat -r v0.9.0 \
     -profile docker \
     --samplesheet samples.csv \
     --reference ref.fasta \
@@ -286,7 +286,7 @@ nextflow run sjoclaudi/nf-codonyat \
 
 ### SAM inputs only, one protein (same codon tables as v0.2.0)
 ```bash
-nextflow run sjoclaudi/nf-codonyat \
+nextflow run TreeTopUnder/nf-codonyat -r v0.9.0 \
     -profile docker \
     --samplesheet sam_samples.csv \
     --reference ref.fasta \
@@ -296,7 +296,7 @@ nextflow run sjoclaudi/nf-codonyat \
 
 ### With Conda
 ```bash
-nextflow run sjoclaudi/nf-codonyat \
+nextflow run TreeTopUnder/nf-codonyat -r v0.9.0 \
     -profile conda \
     --samplesheet samples.csv \
     --reference ref.fasta \
@@ -306,7 +306,7 @@ nextflow run sjoclaudi/nf-codonyat \
 
 ### Custom thresholds
 ```bash
-nextflow run sjoclaudi/nf-codonyat \
+nextflow run TreeTopUnder/nf-codonyat -r v0.9.0 \
     -profile docker \
     --samplesheet samples.csv \
     --reference ref.fasta \

@@ -1,4 +1,4 @@
-# nf-codonyat — Output Description
+# nf-codonyat, Output Description
 
 > Research use only. The pipeline characterises viral genetic diversity (codon and amino-acid
 > variant frequencies). All tables are descriptive (counts, frequencies, coverage, QC).
