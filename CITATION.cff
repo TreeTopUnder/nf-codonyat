@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use nf-codonyat, please cite it as below, together with the tools listed in CITATIONS.md."
+title: "nf-codonyat: codon-aware amino acid variant typing of viral amplicon sequencing data"
+type: software
+authors:
+  - family-names: "Noguera-Julian"
+    given-names: "Marc"
+version: "0.9.0"
+license: MIT
+repository-code: "https://github.com/TreeTopUnder/nf-codonyat"
+keywords: [nextflow, viral-genomics, amplicon-sequencing, codon, hiv-1]

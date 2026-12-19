@@ -1,17 +1,25 @@
 # nf-codonyat
 
-**Codon-aware amino acid variant typing of viral amplicon NGS data — Nextflow pipeline (v0.9.0)**
+**Codon-aware amino acid variant typing of viral amplicon NGS data: Nextflow pipeline (v0.9.0)**
 
-Wraps the [`codonyat`](https://github.com/mnoguera/codonyat) Python package in a Nextflow pipeline for viral amplicon NGS analysis.
+Wraps the [`codonyat`](https://github.com/TreeTopUnder/codonyat) Python package in a Nextflow pipeline for viral amplicon NGS analysis.
 
 > **Research use only.** The pipeline characterises viral genetic diversity (codon and amino-acid variant
-> frequencies). The outputs are descriptive: QC, a contamination report, a read-mapping based subtype
+> frequencies). Its outputs are descriptive. They cover QC, a contamination report, a mapping-based subtype
 > estimate (bundled for HIV-1), a consensus sequence, and codon and amino-acid frequency tables.
 
 **What's new in v0.9.0:**
 - Updated to codonyat **1.3.2** (streaming read view and CIGAR blocks: flat memory and faster on large SAMs; TSV/XML/stats unchanged from 1.3.1, AAVF differs only in the `##source` stamp).
 - v0.8.1: no-primer runs no longer crash (`amplicons_used.tsv` placeholder rows); influenza-a IUPAC `R`→`A` and PA-X 252 aa; HBV duplicate amplicon removed; CI covers test_hbv/test_hcv; manifest author **Marc Noguera-Julian**
 - v0.8.0: bundled influenza-a / rsv / hbv primer schemes (CC BY-SA 4.0) and an influenza-b preset; research use only
+
+## Maintenance
+
+nf-codonyat is managed by TreeTopUnder.
+
+The codonyat Python package it wraps is at https://github.com/TreeTopUnder/codonyat and on PyPI. codonyat has no statistical error model and it does not reconstruct haplotypes beyond the codon.
+
+> **Research use only.** nf-codonyat is research software. It is not intended for clinical diagnostics, patient management or use as a medical device.
 
 ---
 
@@ -59,8 +67,7 @@ End: codonyat_summary.tsv, aa_variants_summary.tsv, consensus_all.fa, provenance
 - **Strand metrics:** a merged read is written in R1's orientation, so after merging FWCOV/RVCOV/RATIO describe
   fragment orientation. The pipeline therefore also aligns *all* trimmed pairs as ordinary pairs and reports their
   read-strand metrics next to the merged-read results (`--strand_metrics_unmerged`, PE only).
-- **samtools view** keeps primary, mapped alignments with MAPQ ≥ 20 for FASTQ *and* SAM samples (codonyat does
-  no quality filtering itself).
+- **samtools view** keeps primary, mapped alignments with MAPQ ≥ 20 for FASTQ *and* SAM samples (set with `--min_mapq`).
 - **iVar consensus:** bases making up ≥ 50% of the depth (IUPAC code when more than one base is needed),
   N below 100x, majority insertions and deletions applied.
 - **codonyat 1.2** supports multi-record references and multi-interval proteins; streams alignments (flat memory) and counts every requested protein in one pass.
@@ -81,13 +88,13 @@ mkdir -p k2_standard_08 && curl -L https://genome-idx.s3.amazonaws.com/kraken/k2
 #    (check the page for the current release name; or skip this step with --skip_contamination)
 
 # 3. Run with Docker
-nextflow run sjoclaudi/nf-codonyat \
+nextflow run TreeTopUnder/nf-codonyat -r v0.9.0 \
     -profile docker \
     --input samples.csv \
     --kraken2_db k2_standard_08
 
 # Custom virus (6-column primer BED)
-nextflow run sjoclaudi/nf-codonyat \
+nextflow run TreeTopUnder/nf-codonyat -r v0.9.0 \
     -profile docker \
     --preset custom \
     --input samples.csv \
@@ -96,15 +103,15 @@ nextflow run sjoclaudi/nf-codonyat \
     --kraken2_db k2_standard_08
 
 # Bundled HIV-1 test data (tiny Kraken2 database, no download)
-nextflow run sjoclaudi/nf-codonyat -profile test,docker
+nextflow run TreeTopUnder/nf-codonyat -r v0.9.0 -profile test,docker
 # Bundled SARS-CoV-2 custom-mode test (ARTIC v4.1, contamination skipped)
-nextflow run sjoclaudi/nf-codonyat -profile test_sarscov2,docker
+nextflow run TreeTopUnder/nf-codonyat -r v0.9.0 -profile test_sarscov2,docker
 # Bundled influenza A custom-mode test (HA+NA, contamination skipped)
-nextflow run sjoclaudi/nf-codonyat -profile test_flua,docker
+nextflow run TreeTopUnder/nf-codonyat -r v0.9.0 -profile test_flua,docker
 # Bundled HBV preset test (X02763, contamination skipped)
-nextflow run sjoclaudi/nf-codonyat -profile test_hbv,docker
+nextflow run TreeTopUnder/nf-codonyat -r v0.9.0 -profile test_hbv,docker
 # Bundled HCV preset test (no primer BED, contamination skipped)
-nextflow run sjoclaudi/nf-codonyat -profile test_hcv,docker
+nextflow run TreeTopUnder/nf-codonyat -r v0.9.0 -profile test_hcv,docker
 ```
 
 ---
@@ -117,7 +124,7 @@ There is no Wave, no Fusion and no Seqera token. Credentials come from the insta
 Research use only.
 
 ```bash
-nextflow run sjoclaudi/nf-codonyat \
+nextflow run TreeTopUnder/nf-codonyat -r v0.9.0 \
     -profile awsbatch \
     -work-dir s3://codonyat/nf-work \
     --kraken2_db s3://codonyat/refdb/... \
@@ -193,7 +200,7 @@ or split between bins (flagged when the margin between the top two bins is below
 | `--min_baseq` | *off* | Optional `--min-baseq` (0–60). Null keeps TSV/XML byte-identical |
 | `--min_freq` / `--min_coverage` / `--sb_alpha` | `0.01` / `10` / `0.05` | Stats / AAVF FILTER floors; passed only with `--emit_stats` or `--emit_aavf` |
 | `--fastp_args` | `--qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --cut_tail --cut_tail_mean_quality 20` | fastp options; `--detect_adapter_for_pe` is added for paired-end |
-| `--kraken2_db` | — | Kraken2 database folder, local or `s3://` (required for FASTQ unless `--skip_contamination`) |
+| `--kraken2_db` | none | Kraken2 database folder, local or `s3://` (required for FASTQ unless `--skip_contamination`) |
 | `--skip_contamination` | `false` | Skip the Kraken2 report |
 | `--kraken2_confidence` | `0.0` | Kraken2 `--confidence` |
 | `--kraken2_memory_mapping` | `false` | Kraken2 `--memory-mapping` |
@@ -221,7 +228,7 @@ All parameters are also described in `nextflow_schema.json`. Each parameter has 
 (`basic`, `advanced`, `infra`, or `internal`) so a hosted UI can build its config tab from the
 schema. `infra` values are shown read-only. The SaaS reads [`assets/infra.json`](assets/infra.json)
 for the Kraken2 database **name** (last path component only), resource limits, region and
-versions — never S3 URIs, bucket names or the queue. See
+versions, never S3 URIs, bucket names or the queue. See
 [docs/usage.md](docs/usage.md#config-tab-visibility-x-ui).
 
 ---
@@ -302,7 +309,7 @@ have ~8 GB free for Standard-8.
 ## Development
 
 ```bash
-git clone https://github.com/sjoclaudi/nf-codonyat.git
+git clone https://github.com/TreeTopUnder/nf-codonyat.git
 cd nf-codonyat
 
 nextflow lint .                          # must be clean; CI enforces it
@@ -328,4 +335,6 @@ Test data in `assets/testdata/`:
 
 ## License
 
-MIT — see [LICENSE](LICENSE)
+MIT, see [LICENSE](LICENSE). Copyright (c) 2026 Marc Noguera-Julian.
+
+To cite nf-codonyat, see [CITATION.cff](CITATION.cff) and [CITATIONS.md](CITATIONS.md).

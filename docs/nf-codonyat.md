@@ -1,8 +1,8 @@
 # nf-codonyat: a Nextflow pipeline for codon-aware amino acid variant typing from viral amplicon sequencing
 
-**Marc Noguera-Julian, PhD**\* — TODO: complete author list and order
+**Marc Noguera-Julian, PhD**\*, TODO: complete author list and order
 
-\* Corresponding author — TODO: corresponding author e-mail  
+\* Corresponding author, TODO: corresponding author e-mail  
 TODO: affiliations
 
 **Keywords:** viral genomics, codon-aware variant calling, Nextflow, amplicon sequencing, HIV-1, intra-host diversity, research software
@@ -21,7 +21,7 @@ TODO: affiliations
 
 **Results.** nf-codonyat takes a samplesheet that lists, per sample, either FASTQ files or a SAM file, together with an annotated reference FASTA and an amplicon definitions table. FASTQ samples are quality-checked with FastQC and trimmed with fastp; a Kraken2 contamination report and a read-mapping subtype estimate (BBSplit against an A/B/M reference panel) are produced as descriptive reports; paired reads are merged with BBMerge and aligned in a single Bowtie2 pass, with an unmerged paired-end branch kept for strand metrics; all samples are then filtered on mapping quality and alignment flags with samtools before codonyat produces per-codon and per-amino-acid frequency tables and strand-specific coverage metrics, and iVar builds a consensus sequence (50% frequency threshold, 100x minimum depth). A combined summary table and a MultiQC report are produced for each run. Read-processing steps use nf-core modules; codonyat runs from a pinned conda environment or a container image. The pipeline passes `nextflow lint` under Nextflow 26.04 and is tested with nf-test and GitHub Actions under Docker and Conda.
 
-**Availability.** nf-codonyat is open-source (MIT) at https://github.com/sjoclaudi/nf-codonyat. The codonyat Python package is available at https://github.com/mnoguera/codonyat and on PyPI.
+**Availability.** nf-codonyat is open-source (MIT) at https://github.com/TreeTopUnder/nf-codonyat. The codonyat Python package is available at https://github.com/TreeTopUnder/codonyat and on PyPI.
 
 ---
 
@@ -31,7 +31,7 @@ Viral populations within a host are highly heterogeneous, often comprising multi
 
 Existing variant-calling tools fall into two broad categories: nucleotide-level callers (e.g. LoFreq, VarScan 2, iVar) that report allele frequencies without codon translation, and protein-level tools that require pre-translated inputs [TODO: citations for LoFreq, VarScan 2, iVar]. Neither category natively reconstructs, read by read, the codon present at each protein position from CIGAR-described alignments while keeping forward- and reverse-strand coverage separate.
 
-The codonyat Python package was developed to address this gap: it parses SAM records using their CIGAR strings to reconstruct the reference-aligned codon at each protein position and aggregates forward- and reverse-strand coverage separately. codonyat is a command-line tool that processes one SAM file at a time; it does not trim or align reads, does not filter alignments on mapping quality (it only skips unmapped reads), and does not schedule or summarise multiple samples.
+The codonyat Python package was developed to address this gap: it parses SAM records using their CIGAR strings to reconstruct the reference-aligned codon at each protein position and aggregates forward- and reverse-strand coverage separately. codonyat is a command-line tool that processes one SAM file at a time; it does not trim or align reads, and does not schedule or summarise multiple samples.
 
 nf-codonyat wraps codonyat in a Nextflow DSL2 pipeline (Di Tommaso et al., 2017) that provides: (i) input validation; (ii) an optional read pre-processing and alignment path from FASTQ; (iii) a common mapping-quality and flag filter applied before codonyat; (iv) parallel per-sample execution; (v) pinned software environments through Conda and containers; (vi) a combined multi-sample summary table and a MultiQC report; and (vii) automated tests with nf-test.
 
@@ -68,7 +68,7 @@ label   protein  reference         5p_seq                3p_seq                s
 Amp_RT  RT       K03455|HIVHXB2CG  CCCATTAGCCCTATTGAGAC  GAAGGTTTCTGCTCCTACTA  2550   3869
 ```
 
-Each row gives an amplicon label, the protein it targets, the reference name, the 5′ and 3′ primer sequences, and the start and end coordinates on the reference. In codonyat 1.0.1 this file is validated and parsed. Reads are assigned to an amplicon only through an `Amp_<number>` tag in the read name; reads without one are counted under `Amp_NONE`. Primer sequences are not used to trim or mask reads (see Discussion).
+Each row gives an amplicon label, the protein it targets, the reference name, the 5′ and 3′ primer sequences, and the start and end coordinates on the reference. In codonyat 1.3.2 this file is validated and parsed. Reads are assigned to an amplicon only through an `Amp_<number>` tag in the read name; reads without one are counted under `Amp_NONE`. Primer sequences are not used to trim or mask reads (see Discussion).
 
 ### 2.2 Workflow overview
 
@@ -96,7 +96,7 @@ All tool arguments can be changed through pipeline parameters (`--fastp_args`, `
 
 ### 2.4 Alignment filtering (all samples)
 
-codonyat 1.0.1 does not filter alignments on mapping quality or on secondary/supplementary flags; it only skips unmapped reads. nf-codonyat therefore applies one filter to the BAM files from the FASTQ path and to user-supplied SAM files alike, using samtools (Danecek et al., 2021):
+nf-codonyat applies one alignment filter to the BAM files from the FASTQ path and to user-supplied SAM files alike, using samtools (Danecek et al., 2021):
 
 ```
 samtools view -h -q 20 -F 0x904 --output-fmt sam
@@ -118,7 +118,7 @@ Internally, codonyat also computes:
 - a per-codon strand ratio (forward frequency divided by reverse frequency), compared with a window `[ratio_lower, ratio_upper]` (defaults 0.316 and 3.162, i.e. a 10-fold range in either direction);
 - the Shannon entropy of the codon distribution at each position, `H(p) = −Σ_c p_c ln(p_c)`, compared with `--entropy_threshold` (default 0.0).
 
-In codonyat 1.0.1 these two flags are not used to remove rows from the TSV or XML output. Every observed codon is reported, and strand balance can be assessed from FWCOV, RVCOV and RATIO. nf-codonyat passes the thresholds through to codonyat (`--ratio_upper`, `--ratio_lower`, `--entropy_threshold`).
+In codonyat these two flags are not used to remove rows from the TSV or XML output. Every observed codon is reported, and strand balance can be assessed from FWCOV, RVCOV and RATIO. nf-codonyat passes the thresholds through to codonyat (`--ratio_upper`, `--ratio_lower`, `--entropy_threshold`).
 
 ### 2.7 Pipeline implementation
 
@@ -143,7 +143,7 @@ Outputs are published to `samples/<sample>/` (TSV, XML), `fastqc/`, `fastp/`, `a
 
 - **codonyat steps** (`CODONYAT_RUN`, `CODONYAT_SUMMARY`) use codonyat 1.3.2 and Biopython 1.85 from either:
   - a conda environment file (`modules/local/codonyat/run/environment.yml`: conda-forge Python 3.12 and Biopython 1.85, codonyat 1.3.2 via pip); or
-  - the container image `ghcr.io/sjoclaudi/nf-codonyat:0.1.0`, built from the repository's `Dockerfile` (python:3.12-slim with the same versions). The CI workflow publishes this image on pushes to `main`. TODO: confirm the image is published and public before submission.
+  - the container image `ghcr.io/sjoclaudi/nf-codonyat:0.9.0`, built from the repository's `Dockerfile` (python:3.12-slim with the same versions). The CI workflow publishes this image on pushes to `main`. TODO: confirm the image is published and public before submission.
 - **nf-core modules** bring their own BioContainers images and conda environments: FastQC 0.12.1, fastp 1.3.6, bowtie2 2.5.4 (with samtools 1.21 for sorting), samtools 1.24 and MultiQC 1.35.
 - **Profiles:** `docker`, `conda`, `mamba` and `singularity`, plus a `test` profile with the bundled data. The docker and conda profiles are tested (Section 3). The singularity and mamba profiles are defined but have not been tested.
 - **Nextflow compatibility:** the manifest requires Nextflow ≥ 25.04. The pipeline uses the strict syntax, passes `nextflow lint` with no errors, and was tested with Nextflow 26.04.6 on Java 21. Only the local executor has been tested. TODO: HPC/cloud execution, if it is to be claimed.
@@ -212,7 +212,7 @@ nf-codonyat now covers the path from raw amplicon reads to codon-level variant t
 
 The FASTQ path uses widely used tools (FastQC, fastp, bowtie2, samtools, MultiQC) through nf-core modules, so tool versions and containers are pinned and can be updated with standard nf-core tooling. Local alignment (`--very-sensitive-local`) allows soft-clipping of read ends that do not match the reference. TODO: justify the choice for divergent viral samples with data or citation, if wanted.
 
-The default strand-ratio window of 0.316–3.162 (10-fold asymmetry) mirrors the defaults of the earlier Perl implementation that codonyat replaces. Users working with other viral systems may need to adjust these thresholds; nf-codonyat exposes them as parameters. In codonyat 1.0.1 the ratio and entropy thresholds are computed but do not filter the reported rows (Section 2.6).
+The default strand-ratio window of 0.316–3.162 (10-fold asymmetry) mirrors the defaults of the earlier Perl implementation that codonyat replaces. Users working with other viral systems may need to adjust these thresholds; nf-codonyat exposes them as parameters. In codonyat 1.3.2 the ratio and entropy thresholds are computed but do not filter the reported rows (Section 2.6).
 
 **Limitations and future options.**
 - **Primer clipping** is not performed. Bases under primer-binding sites reflect the primer rather than the template, so variants in primer regions should be interpreted with care. Primer clipping (for example with `ivar trim` or `samtools ampliconclip` and a primer BED file) is a future option.
@@ -229,9 +229,9 @@ Future development may include primer clipping, multi-protein analysis per run, 
 
 ## 6. Data and software availability
 
-- **nf-codonyat pipeline**: https://github.com/sjoclaudi/nf-codonyat (MIT licence). TODO: release tag/DOI for the version described here.
-- **codonyat Python package**: https://github.com/mnoguera/codonyat; PyPI `codonyat` 1.0.1.
-- **Container image**: `ghcr.io/sjoclaudi/nf-codonyat:0.1.0` (TODO: confirm public availability).
+- **nf-codonyat pipeline**: https://github.com/TreeTopUnder/nf-codonyat (MIT licence). TODO: release tag/DOI for the version described here.
+- **codonyat Python package**: https://github.com/TreeTopUnder/codonyat; PyPI `codonyat` 1.3.2.
+- **Container image**: `ghcr.io/sjoclaudi/nf-codonyat:0.9.0` (TODO: confirm public availability).
 - **Test data**: `assets/testdata/` of the pipeline repository (synthetic SAM files, HVG286PL FASTQ subset, HXB2 reference, amplicon definitions).
 
 ## 7. Acknowledgements

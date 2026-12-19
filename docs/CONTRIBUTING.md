@@ -46,7 +46,7 @@ Enhancement suggestions are welcome! Please create an issue describing:
 
 ```bash
 # Clone the repository
-git clone https://github.com/sjoclaudi/nf-codonyat.git
+git clone https://github.com/TreeTopUnder/nf-codonyat.git
 cd nf-codonyat
 
 # Run linting
