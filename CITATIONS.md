@@ -10,7 +10,7 @@ If you use nf-codonyat for your analysis, please cite it as follows:
 >
 > _GitHub_ 2026. doi: TBD
 >
-> Available at: https://github.com/sjoclaudi/nf-codonyat
+> Available at: https://github.com/TreeTopUnder/nf-codonyat
 
 ## Pipeline tools
 

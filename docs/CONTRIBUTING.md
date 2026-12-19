@@ -53,7 +53,7 @@ cd nf-codonyat
 nextflow lint .
 
 # Build the Docker image (for local testing)
-docker build -t ghcr.io/sjoclaudi/nf-codonyat:dev .
+docker build -t ghcr.io/treetopunder/nf-codonyat:dev .
 
 # Run tests
 nf-test test --profile docker

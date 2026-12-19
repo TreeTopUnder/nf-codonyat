@@ -6,14 +6,14 @@
  * =========================================================
  *
  *  Usage:
- *    nextflow run sjoclaudi/nf-codonyat -profile docker \
+ *    nextflow run TreeTopUnder/nf-codonyat -profile docker \
  *        --input samples.csv \
  *        --kraken2_db /path/to/k2_standard_08 \
  *        --outdir results
  *
- *    nextflow run sjoclaudi/nf-codonyat -profile test,docker
+ *    nextflow run TreeTopUnder/nf-codonyat -profile test,docker
  *
- *    nextflow run sjoclaudi/nf-codonyat -profile awsbatch \
+ *    nextflow run TreeTopUnder/nf-codonyat -profile awsbatch \
  *        -work-dir s3://codonyat/nf-work \
  *        --kraken2_db s3://codonyat/refdb/... --outdir s3://codonyat/results
  *

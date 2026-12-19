@@ -1,6 +1,6 @@
 {
     "$schema": "http://json-schema.org/draft-07/schema",
-    "$id": "https://raw.githubusercontent.com/sjoclaudi/nf-codonyat/main/assets/schema_input.json",
+    "$id": "https://raw.githubusercontent.com/TreeTopUnder/nf-codonyat/main/assets/schema_input.json",
     "title": "nf-codonyat samplesheet schema",
     "description": "Schema for the samplesheet CSV file used by nf-codonyat",
     "type": "array",

@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://raw.githubusercontent.com/sjoclaudi/nf-codonyat/main/nextflow_schema.json",
-    "title": "sjoclaudi/nf-codonyat pipeline parameters",
+    "$id": "https://raw.githubusercontent.com/TreeTopUnder/nf-codonyat/main/nextflow_schema.json",
+    "title": "TreeTopUnder/nf-codonyat pipeline parameters",
     "description": "Codon-aware amino acid variant typing of viral amplicon NGS data (FASTQ or SAM); research use only",
     "x-infra": {
         "file": "assets/infra.json",

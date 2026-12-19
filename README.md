@@ -119,7 +119,7 @@ nextflow run TreeTopUnder/nf-codonyat -r v0.9.0 -profile test_hcv,docker
 ## AWS Batch
 
 Run tasks on AWS Batch (Spot). The head node does not need Docker: Batch/ECS pulls the process
-containers (`ghcr.io/sjoclaudi/nf-codonyat` and `community.wave.seqera.io`) on the compute nodes.
+containers (`ghcr.io/treetopunder/nf-codonyat` and `community.wave.seqera.io`) on the compute nodes.
 There is no Wave, no Fusion and no Seqera token. Credentials come from the instance role.
 Research use only.
 
@@ -261,7 +261,7 @@ See [docs/output.md](docs/output.md) for the columns of every table.
 ## Software
 
 - **Local steps** (codonyat and the helper scripts in `bin/`, Python standard library only):
-  container `ghcr.io/sjoclaudi/nf-codonyat:0.9.0` built from the `Dockerfile`, or the conda environment
+  container `ghcr.io/treetopunder/nf-codonyat:0.9.0` built from the `Dockerfile`, or the conda environment
   `modules/local/codonyat/run/environment.yml`.
   Both install `codonyat==1.3.2` from PyPI.
 - **Third-party steps** use [nf-core modules](https://nf-co.re/modules) (`modules/nf-core/`, pinned in
@@ -313,7 +313,7 @@ git clone https://github.com/TreeTopUnder/nf-codonyat.git
 cd nf-codonyat
 
 nextflow lint .                          # must be clean; CI enforces it
-docker build -t ghcr.io/sjoclaudi/nf-codonyat:0.9.0 .   # task image (CI builds it for the docker tests)
+docker build -t ghcr.io/treetopunder/nf-codonyat:0.9.0 .   # task image (CI builds it for the docker tests)
 nextflow run . -profile test,docker      # or test,conda
 nf-test test --profile docker            # or --profile conda
 ```

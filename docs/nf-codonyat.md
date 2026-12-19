@@ -143,7 +143,7 @@ Outputs are published to `samples/<sample>/` (TSV, XML), `fastqc/`, `fastp/`, `a
 
 - **codonyat steps** (`CODONYAT_RUN`, `CODONYAT_SUMMARY`) use codonyat 1.3.2 and Biopython 1.85 from either:
   - a conda environment file (`modules/local/codonyat/run/environment.yml`: conda-forge Python 3.12 and Biopython 1.85, codonyat 1.3.2 via pip); or
-  - the container image `ghcr.io/sjoclaudi/nf-codonyat:0.9.0`, built from the repository's `Dockerfile` (python:3.12-slim with the same versions). The CI workflow publishes this image on pushes to `main`. TODO: confirm the image is published and public before submission.
+  - the container image `ghcr.io/treetopunder/nf-codonyat:0.9.0`, built from the repository's `Dockerfile` (python:3.12-slim with the same versions). The CI workflow publishes this image on pushes to `main`. TODO: confirm the image is published and public before submission.
 - **nf-core modules** bring their own BioContainers images and conda environments: FastQC 0.12.1, fastp 1.3.6, bowtie2 2.5.4 (with samtools 1.21 for sorting), samtools 1.24 and MultiQC 1.35.
 - **Profiles:** `docker`, `conda`, `mamba` and `singularity`, plus a `test` profile with the bundled data. The docker and conda profiles are tested (Section 3). The singularity and mamba profiles are defined but have not been tested.
 - **Nextflow compatibility:** the manifest requires Nextflow ≥ 25.04. The pipeline uses the strict syntax, passes `nextflow lint` with no errors, and was tested with Nextflow 26.04.6 on Java 21. Only the local executor has been tested. TODO: HPC/cloud execution, if it is to be claimed.
@@ -231,7 +231,7 @@ Future development may include primer clipping, multi-protein analysis per run, 
 
 - **nf-codonyat pipeline**: https://github.com/TreeTopUnder/nf-codonyat (MIT licence). TODO: release tag/DOI for the version described here.
 - **codonyat Python package**: https://github.com/TreeTopUnder/codonyat; PyPI `codonyat` 1.3.2.
-- **Container image**: `ghcr.io/sjoclaudi/nf-codonyat:0.9.0` (TODO: confirm public availability).
+- **Container image**: `ghcr.io/treetopunder/nf-codonyat:0.9.0` (TODO: confirm public availability).
 - **Test data**: `assets/testdata/` of the pipeline repository (synthetic SAM files, HVG286PL FASTQ subset, HXB2 reference, amplicon definitions).
 
 ## 7. Acknowledgements
