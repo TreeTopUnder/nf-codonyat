@@ -13,9 +13,9 @@ Wraps the [`codonyat`](https://github.com/TreeTopUnder/codonyat) Python package 
 - v0.8.1: no-primer runs no longer crash (`amplicons_used.tsv` placeholder rows); influenza-a IUPAC `R`→`A` and PA-X 252 aa; HBV duplicate amplicon removed; CI covers test_hbv/test_hcv; manifest author **Marc Noguera-Julian**
 - v0.8.0: bundled influenza-a / rsv / hbv primer schemes (CC BY-SA 4.0) and an influenza-b preset; research use only
 
-## Maintenance and availability
+## Maintenance
 
-nf-codonyat is managed by TreeTopUnder. It is available on TreeTopFlow at https://flow.treetopunder.com, so you can run it in your browser without installing anything.
+nf-codonyat is managed by TreeTopUnder.
 
 The codonyat Python package it wraps is at https://github.com/TreeTopUnder/codonyat and on PyPI. codonyat has no statistical error model and it does not reconstruct haplotypes beyond the codon.
 

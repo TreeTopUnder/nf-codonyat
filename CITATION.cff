@@ -8,5 +8,4 @@ authors:
 version: "0.9.0"
 license: MIT
 repository-code: "https://github.com/TreeTopUnder/nf-codonyat"
-url: "https://flow.treetopunder.com"
 keywords: [nextflow, viral-genomics, amplicon-sequencing, codon, hiv-1]
